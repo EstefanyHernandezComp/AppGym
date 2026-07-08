@@ -1,0 +1,4 @@
+// Nombre del proyecto raíz y módulos que forman parte de la compilación.
+// Gradle usa este archivo para saber qué subproyectos existen.
+rootProject.name = "appgym"
+include ':app'

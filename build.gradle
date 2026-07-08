@@ -1,0 +1,7 @@
+// Archivo de compilación de nivel raíz.
+// Aquí se declaran los plugins de Gradle que usarán los módulos del proyecto,
+// pero no las dependencias específicas de la app (esas van en app/build.gradle).
+plugins {
+    // Android Gradle Plugin (AGP) para aplicaciones. La versión 8.2.0 es estable y compatible con Gradle 8.2.
+    id 'com.android.application' version '8.2.0' apply false
+}

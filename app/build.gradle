@@ -1,0 +1,60 @@
+// Configuración específica del módulo :app (la aplicación Android).
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    // Namespace usado para generar las clases R y BuildConfig.
+    namespace 'com.appgym'
+
+    // SDK de compilación: la versión 34 es Android 14 (API 34).
+    compileSdk 34
+
+    defaultConfig {
+        // Identificador único de la aplicación en el dispositivo y Play Store.
+        applicationId "com.appgym"
+
+        // API mínima soportada: 26 (Android 8.0) para poder usar java.time sin librerías externas.
+        minSdk 26
+
+        // SDK objetivo: 34 indica que la app fue probada en Android 14.
+        targetSdk 34
+
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            // Deshabilita ProGuard/R8 en esta versión para mantener el proyecto simple.
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        // La app usa características de Java 11 (también compatible con Java 17).
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    // UI base y compatibilidad.
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+
+    // Navigation Component: gestiona la navegación entre fragments con un único Activity.
+    implementation 'androidx.navigation:navigation-fragment:2.7.6'
+    implementation 'androidx.navigation:navigation-ui:2.7.6'
+
+    // Lifecycle: ViewModel y LiveData para la arquitectura MVVM.
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.7.0'
+
+    // Room: persistencia local en SQLite con validación en tiempo de compilación.
+    implementation 'androidx.room:room-runtime:2.6.1'
+    // Procesador de anotaciones de Room para generar el código de los DAOs y la base de datos.
+    annotationProcessor 'androidx.room:room-compiler:2.6.1'
+}

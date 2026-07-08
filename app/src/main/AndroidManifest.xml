@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Manifiesto Android: declara el paquete, permisos, componentes de la app
+    (Activity, Service, etc.) y la configuración global de la aplicación.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.appgym">
+
+    <!-- INTERNET: reservado para futuras funcionalidades (por ejemplo, sincronización o analytics). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--
+        FOREGROUND_SERVICE: obligatorio en Android 9+ para ejecutar un servicio en primer plano.
+        Lo usaremos en PR 3 para que el temporizador de descanso siga corriendo con una notificación
+        persistente cuando el usuario salga de la app.
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <application
+        android:name=".AppApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppGym">
+
+        <!--
+            MainActivity es la única Activity de la app (patrón Single Activity).
+            Toda la navegación entre pantallas se hará mediante fragments dentro de un NavHostFragment.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Grafo de navegación inicial.
+    En PR 1 solo contiene un destino placeholder; PR 2+ añadirá las pantallas reales
+    (lista de rutinas, entrenamiento, calendario, historial y detalle de sesión).
+-->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/placeholderFragment">
+
+    <fragment
+        android:id="@+id/placeholderFragment"
+        android:name="androidx.fragment.app.Fragment"
+        android:label="@string/app_name" />
+</navigation>
