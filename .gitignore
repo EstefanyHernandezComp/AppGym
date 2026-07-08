@@ -1,0 +1,33 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Android
+local.properties
+*.apk
+*.aab
+*.dex
+*.class
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.navigation/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+keystore.properties
+*.jks
+*.keystore
+
+# Generated
+bin/
+gen/
+out/
+captures/
