@@ -11,9 +11,9 @@
 | Delivery strategy | ask-on-risk |
 | Chain strategy | pending |
 
-Decision needed before apply: Yes
+Decision needed before apply: No
 Chained PRs recommended: Yes
-Chain strategy: pending
+Chain strategy: feature-branch-chain
 400-line budget risk: High
 
 ### Suggested Work Units
@@ -27,19 +27,19 @@ Chain strategy: pending
 
 ## Phase 1: Project Scaffold
 
-- [ ] 1.1 Create root + app `build.gradle` with AGP, Room, Navigation, LiveData deps [spec: all; ~80 lines]
-- [ ] 1.2 Create `AndroidManifest.xml` with Activity + FOREGROUND_SERVICE permission [spec: rest-timer#49-55; ~30 lines]
-- [ ] 1.3 Create `com.appgym.MainActivity` with NavHostFragment [design: ADR-3; ~40 lines]
-- [ ] 1.4 Create `com.appgym.ViewModelFactory` for manual DI [design: ADR-2; ~50 lines]
+- [x] 1.1 Create root + app `build.gradle` with AGP, Room, Navigation, LiveData deps [spec: all; ~80 lines]
+- [x] 1.2 Create `AndroidManifest.xml` with Activity + FOREGROUND_SERVICE permission [spec: rest-timer#49-55; ~30 lines]
+- [x] 1.3 Create `com.appgym.MainActivity` with NavHostFragment [design: ADR-3; ~40 lines]
+- [x] 1.4 Create `com.appgym.ViewModelFactory` for manual DI [design: ADR-2; ~50 lines]
 
 ## Phase 2: Data Layer
 
-- [ ] 2.1 Create 5 Room entities: Exercise, RoutineTemplate, RoutineExercise, WorkoutSession, WorkoutExercise [design: entities; ~150 lines]
-- [ ] 2.2 Create 2 @Relation POJOs: RoutineWithExercises, WorkoutExerciseWithDetails [design: relations; ~40 lines]
-- [ ] 2.3 Create 4 DAOs: ExerciseDao, RoutineTemplateDao, WorkoutSessionDao, WorkoutExerciseDao [design: DAOs; ~80 lines]
-- [ ] 2.4 Create AppDatabase version 1 with callback [design: DB; ~40 lines]
-- [ ] 2.5 Create SeedData: 37 exercises, 4 routines, 24 join rows [spec: exercise-catalog#25-81, routine-templates#9-66; ~160 lines]
-- [ ] 2.6 Create Repository wrapping all DAOs [design: repo; ~60 lines]
+- [x] 2.1 Create 5 Room entities: Exercise, RoutineTemplate, RoutineExercise, WorkoutSession, WorkoutExercise [design: entities; ~150 lines]
+- [x] 2.2 Create 2 @Relation POJOs: RoutineWithExercises, WorkoutExerciseWithDetails [design: relations; ~40 lines]
+- [x] 2.3 Create 4 DAOs: ExerciseDao, RoutineTemplateDao, WorkoutSessionDao, WorkoutExerciseDao [design: DAOs; ~80 lines]
+- [x] 2.4 Create AppDatabase version 1 with callback [design: DB; ~40 lines]
+- [x] 2.5 Create SeedData: 37 exercises, 4 routines, 24 join rows [spec: exercise-catalog#25-81, routine-templates#9-66; ~160 lines]
+- [x] 2.6 Create Repository wrapping all DAOs [design: repo; ~60 lines]
 
 ## Phase 3: Routines + Exercises UI
 
